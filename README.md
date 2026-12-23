@@ -32,7 +32,7 @@ The repository includes protection for these files, but administrators remain re
 
 ## Requirements
 
-- PHP 8.0 or newer; PHP 8.1 or newer is recommended
+- PHP 8.0 or newer for legacy compatibility; PHP 8.4 (latest patch release) is recommended for production. Do not deploy on an end-of-life PHP branch. See [PHP’s supported versions](https://www.php.net/supported-versions.php).
 - MySQL 5.7+ or MariaDB 10.3+
 - Apache with `mod_rewrite`, or an equivalent web-server configuration
 - HTTPS
@@ -126,13 +126,14 @@ Never replace production runtime data with files from a source archive.
 
 ## Development checks
 
-Run the lightweight regression test with:
+Run the lightweight regression tests with:
 
 ```bash
 php tests/TimeServiceTest.php
+php tests/ReportServiceTest.php
 ```
 
-GitHub Actions checks every PHP file for syntax errors, runs the regression test, and confirms that known production-only files have not been committed.
+GitHub Actions uses PHP 8.4, checks every PHP file for syntax errors, runs both regression tests, and confirms that known production-only files have not been committed.
 
 ## Contributing
 
